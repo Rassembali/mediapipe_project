@@ -1,0 +1,26 @@
+import cv2
+from ultralytics import YOLO
+
+# Load YOLOv8 segmentation model
+model = YOLO("yolov8n-seg.pt")  # segmentation model
+
+cap = cv2.VideoCapture(0)
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+        break
+    frame = cv2.flip(frame, 1)
+
+    # Run segmentation
+    results = model(frame)
+
+    # Render segmentation masks and boxes
+    annotated_frame = results[0].plot()  # shows masks
+
+    cv2.imshow("YOLOv8 Segmentation", annotated_frame)
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
